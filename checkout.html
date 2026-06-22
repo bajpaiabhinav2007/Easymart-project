@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Summary</title>
+    <link href="checkout.css" rel="stylesheet">
+</head>
+<body>
+    <nav>
+
+    <div class="logo">
+        EasyMart
+    </div>
+
+    <button onclick="window.location.href='cart.html'"
+    class="back-btn">
+        ← Back To Cart
+    </button>
+
+</nav>
+
+<div class="checkout-container">
+
+    <h1>📦 Checkout</h1>
+
+    <form id="checkoutForm">
+
+        <h2>Customer Details</h2>
+
+        <input type="text"
+        id="name"
+        placeholder="Enter Full Name"
+        required>
+
+        <input type="tel"
+        id="mobile"
+        placeholder="Enter Mobile Number"
+        required>
+
+        <h2>Delivery Address</h2>
+
+        <input type="text"
+        id="house"
+        placeholder="House No / Flat No"
+        required>
+
+        <input type="text"
+        id="street"
+        placeholder="Street / Area"
+        required>
+
+        <input type="text"
+        id="city"
+        placeholder="City"
+        required>
+
+        <input type="text"
+        id="state"
+        placeholder="State"
+        required>
+
+        <input type="text"
+        id="pincode"
+        placeholder="Pincode"
+        required>
+
+        <h2>Payment Method</h2>
+
+        <!-- cash on delivery code -->
+        <label>
+            <input type="radio"
+            name="payment"
+            value="Cash On Delivery"
+            checked>
+            Cash On Delivery
+        </label>
+
+        <!-- UPI payment code -->
+    <label>
+    <input type="radio"
+    name="payment"
+    value="UPI">
+    UPI Payment(Coming Soon)
+</label>
+
+<!-- <div id="upiSection" style="display:none;">
+
+    <h3>Scan QR & Pay</h3>
+
+    <img
+    src="my qr.jpeg"
+    alt="UPI QR"
+    class="upi-qr">
+
+    <p>
+    UPI ID: 8948558170-2@ibl
+    </p>
+
+    <button
+    type="button"
+    id="payNowBtn">
+
+    I Have Completed Payment
+
+    </button>
+
+    <input
+    type="hidden"
+    id="paymentStatus"
+    value="pending">
+
+</div> -->
+
+<label>
+    <input type="radio"
+    name="payment"
+    value="Card">
+    Debit / Credit Card (Coming Soon)
+</label>
+
+           
+
+        </div>
+
+        <div class="summary">
+
+            <h2>Order Summary</h2>
+
+            <div class="summary-row">
+                <span>Total Items</span>
+                <span id="totalItems">0</span>
+            </div>
+
+            <div class="summary-row">
+                <span>Items Total</span>
+                <span id="itemsTotal">₹0</span>
+            </div>
+
+            <div class="summary-row">
+                <span>Delivery Charge</span>
+                <span id="deliveryCharge">₹0</span>
+            </div>
+
+            <div class="summary-row total">
+                <span>Final Total</span>
+                <span id="finalTotal">₹0</span>
+            </div>
+
+        </div>
+<a href="my orders.html">
+        <button type="submit"
+        class="place-order-btn">
+
+            Place Order
+
+        </button>
+        
+
+        </a>
+
+    </form>
+
+</div>
+<script src="checkout.js"></script>
+</body>
+</html>

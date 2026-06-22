@@ -1,0 +1,313 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f8fafc;
+}
+
+/* Navbar */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+padding:18px 70px;
+
+background:white;
+
+position:sticky;
+top:0;
+
+z-index:1000;
+
+box-shadow:0 3px 15px rgba(0,0,0,.08);
+}
+
+.logo{
+font-size:30px;
+font-weight:700;
+color:#16a34a;
+}
+
+.search-box{
+display:flex;
+align-items:center;
+
+background:#f3f4f6;
+
+padding:12px 18px;
+
+border-radius:50px;
+
+width:450px;
+}
+
+.search-box input{
+border:none;
+outline:none;
+
+background:none;
+
+width:100%;
+
+margin-left:10px;
+}
+
+.nav-right button{
+padding:12px 18px;
+
+border:none;
+
+border-radius:10px;
+
+cursor:pointer;
+}
+
+.login-btn{
+background:#16a34a;
+color:white;
+}
+
+.cart-btn{
+background:#facc15;
+margin-left:10px;
+}
+
+/* Offer Banner */
+
+.offer-banner{
+
+margin:40px 70px;
+
+padding:60px;
+
+border-radius:25px;
+
+background:
+linear-gradient(
+135deg,
+#22c55e,
+#84cc16,
+#facc15
+);
+
+color:white;
+}
+
+.offer-banner h1{
+font-size:42px;
+}
+
+.offer-banner p{
+margin-top:10px;
+font-size:18px;
+}
+
+/* Categories */
+
+.categories{
+
+display:flex;
+
+gap:15px;
+
+padding:20px 70px;
+
+overflow-x:auto;
+}
+
+.categories button{
+
+padding:12px 20px;
+
+border:none;
+
+background:white;
+
+border-radius:50px;
+
+cursor:pointer;
+
+box-shadow:0 3px 10px rgba(0,0,0,.08);
+}
+
+.categories .active{
+
+background:#16a34a;
+
+color:white;
+}
+
+/* Products */
+
+.products{
+
+padding:40px 70px;
+}
+
+.product-grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fill,minmax(250px,1fr));
+
+gap:25px;
+}
+
+
+.categories button.active{
+    background:#2ecc71;
+    color:white;
+}
+
+.product-card{
+
+background:white;
+
+height: 350px;
+
+display: flex;
+
+
+
+flex-direction: column;
+
+padding:18px;
+
+border-radius:20px;
+
+position:relative;
+
+box-shadow:
+0 8px 20px rgba(0,0,0,.08);
+
+transition:.3s;
+
+}
+
+.product-card:hover{
+
+transform:translateY(-8px);
+}
+
+.discount{
+
+position:absolute;
+
+top:15px;
+left:15px;
+
+background:#ef4444;
+
+color:white;
+
+padding:5px 10px;
+
+border-radius:20px;
+
+font-size:12px;
+}
+
+.product-card img{
+
+width: 100px;
+height: 100px;
+object-fit:cover;
+
+border-radius:15px;
+}
+
+.product-card h3{
+
+margin-top:15px;
+}
+
+.brand{
+
+color:gray;
+
+margin-top:5px;
+}
+
+.rating{
+
+margin-top:10px;
+}
+
+.bottom{
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+margin-top:15px;
+}
+
+.price{
+
+font-size:30px;
+
+font-weight:700;
+
+color:#16a34a;
+}
+
+.bottom button{
+
+width: 140px;
+height:45px;
+
+border:none;
+
+background:#16a34a;
+
+color:white;
+
+font-size:22px;
+
+border-radius:5px;
+
+cursor:pointer;
+}
+
+/* Floating Cart */
+
+.floating-cart{
+
+position:fixed;
+
+bottom:30px;
+right:30px;
+
+background:#16a34a;
+
+color:white;
+
+padding:15px 25px;
+
+border-radius:50px;
+
+box-shadow:
+0 8px 25px rgba(0,0,0,.2);
+
+cursor:pointer;
+}
+
+.back-btn{
+    background:white;
+    color:#0f9d58;
+    border:none;
+    padding:10px 18px;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:600;
+    margin-right:10px;
+}

@@ -1,0 +1,307 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Manage Delivery Boys</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:#f5f7fa;
+}
+
+nav{
+background:#0f9d58;
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+color:white;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+}
+
+.back-btn{
+background:white;
+color:#0f9d58;
+border:none;
+padding:10px 20px;
+border-radius:8px;
+cursor:pointer;
+font-weight:600;
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:30px auto;
+}
+
+.title{
+text-align:center;
+color:#0f9d58;
+margin-bottom:30px;
+}
+
+.card{
+background:white;
+padding:20px;
+margin-bottom:20px;
+border-radius:15px;
+box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+.card h3{
+color:#0f9d58;
+margin-bottom:10px;
+}
+
+.card p{
+margin:8px 0;
+}
+
+.btn-group{
+margin-top:15px;
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+}
+
+.active-btn{
+background:#28a745;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:8px;
+cursor:pointer;
+}
+
+.delete-btn{
+background:#dc3545;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:8px;
+cursor:pointer;
+}
+
+.empty{
+text-align:center;
+font-size:24px;
+color:gray;
+padding:80px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+🚚 Manage Delivery Boys
+</div>
+
+<button
+class="back-btn"
+onclick="window.location.href='admin dashboard.html'">
+
+⬅ Dashboard
+
+</button>
+
+</nav>
+
+<div class="container">
+
+<h1 class="title">
+
+Delivery Boys
+
+</h1>
+
+<div id="deliveryContainer">
+
+</div>
+
+</div>
+
+<script>
+
+let deliveryBoys =
+JSON.parse(
+localStorage.getItem("deliveryBoys")
+)
+|| [];
+
+let orders =
+JSON.parse(
+localStorage.getItem("orders")
+)
+|| [];
+
+let container =
+document.getElementById(
+"deliveryContainer"
+);
+
+displayDeliveryBoys();
+
+function displayDeliveryBoys(){
+
+container.innerHTML = "";
+
+if(deliveryBoys.length === 0){
+
+container.innerHTML =
+
+`<div class="empty">
+
+🚫 No Delivery Boys Found
+
+</div>`;
+
+return;
+
+}
+
+deliveryBoys.forEach((boy,index)=>{
+
+let assignedOrders =
+
+orders.filter(order=>
+
+order.deliveryBoyMobile ===
+boy.mobile
+
+).length;
+
+container.innerHTML += `
+
+<div class="card">
+
+<h3>
+
+${boy.name}
+
+</h3>
+
+<p>
+
+📞 Mobile:
+${boy.mobile}
+
+</p>
+
+<p>
+
+📦 Assigned Orders:
+${assignedOrders}
+
+</p>
+
+<p>
+
+🟢 Status:
+${boy.status || "Active"}
+
+</p>
+
+<div class="btn-group">
+
+<button
+class="active-btn"
+onclick="toggleStatus(${index})">
+
+${boy.status==="Inactive"
+? "Activate"
+: "Deactivate"}
+
+</button>
+
+<button
+class="delete-btn"
+onclick="deleteBoy(${index})">
+
+Delete
+
+</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+}
+
+function toggleStatus(index){
+
+if(
+deliveryBoys[index].status ===
+"Inactive"
+){
+
+deliveryBoys[index].status =
+"Active";
+
+}
+else{
+
+deliveryBoys[index].status =
+"Inactive";
+
+}
+
+localStorage.setItem(
+"deliveryBoys",
+JSON.stringify(deliveryBoys)
+);
+
+displayDeliveryBoys();
+
+}
+
+function deleteBoy(index){
+
+if(confirm(
+"Delete this Delivery Boy?"
+)){
+
+deliveryBoys.splice(index,1);
+
+localStorage.setItem(
+"deliveryBoys",
+JSON.stringify(deliveryBoys)
+);
+
+displayDeliveryBoys();
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
+

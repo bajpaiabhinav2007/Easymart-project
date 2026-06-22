@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Manage Products - EasyMart</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="manageproduct.css">
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+🛒 EasyMart Admin
+</div>
+
+<div class="nav-buttons">
+
+<button onclick="window.location.href='admin dashboard.html'">
+🏠 Dashboard
+</button>
+
+</div>
+
+</nav>
+
+<div class="container">
+
+<h1>Manage Products</h1>
+
+<div class="product-form">
+
+<input
+type="text"
+id="productName"
+placeholder="Product Name">
+
+<input
+type="text"
+id="category"
+placeholder="Category">
+
+<input
+type="number"
+id="price"
+placeholder="Price">
+
+<input
+type="number"
+id="stock"
+placeholder="Stock Quantity">
+
+<input
+type="text"
+id="variant"
+placeholder="Variant (1kg,2kg,5kg)">
+
+<input
+type="text"
+id="image"
+placeholder="Image URL">
+
+<input
+type="number"
+step="0.1"
+id="rating"
+placeholder="Rating">
+
+<button onclick="addProduct()">
+➕ Add Product
+</button>
+
+</div>
+
+<h2>All Products</h2>
+
+<div id="productsContainer">
+
+</div>
+
+</div>
+
+<script src="manageproduct.js"></script>
+
+</body>
+
+</html>

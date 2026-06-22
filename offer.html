@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EasyMart Offers</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f5f7fa;
+}
+
+/* Navbar */
+
+nav{
+background:#0f9d58;
+padding:15px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+color:white;
+}
+
+.logo{
+font-size:30px;
+font-weight:700;
+}
+
+.home-btn{
+background:white;
+color:#0f9d58;
+border:none;
+padding:10px 20px;
+border-radius:8px;
+cursor:pointer;
+font-weight:600;
+}
+
+/* Hero Section */
+
+.hero{
+text-align:center;
+padding:60px 20px;
+}
+
+.hero h1{
+font-size:45px;
+color:#0f9d58;
+margin-bottom:15px;
+}
+
+.hero p{
+font-size:18px;
+color:gray;
+}
+
+/* Offer Cards */
+
+.offer-container{
+width:90%;
+margin:auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:25px;
+padding-bottom:50px;
+}
+
+.offer-card{
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 4px 15px rgba(0,0,0,.08);
+transition:.3s;
+}
+
+.offer-card:hover{
+transform:translateY(-5px);
+}
+
+.offer-card h2{
+color:#0f9d58;
+margin-bottom:10px;
+}
+
+.offer-card p{
+color:#555;
+line-height:1.6;
+}
+
+/* Coming Soon */
+
+.coming-soon{
+background:#fff;
+width:90%;
+margin:20px auto 50px;
+padding:30px;
+border-radius:15px;
+text-align:center;
+box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+.coming-soon h2{
+color:#0f9d58;
+margin-bottom:10px;
+}
+
+.coming-soon p{
+color:gray;
+font-size:17px;
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+EasyMart
+</div>
+
+<button class="home-btn"
+onclick="window.location.href='index.html'">
+🏠 Home
+</button>
+
+</nav>
+
+<div class="hero">
+
+<h1>🔥 Offers Zone</h1>
+
+<p>
+Exciting Discounts & Deals Will Be Available Soon
+</p>
+
+</div>
+
+<div class="offer-container">
+
+<div class="offer-card">
+
+<h2>🎁 Festival Offers</h2>
+
+<p>
+Special festival discounts will be announced soon.
+Stay tuned for exciting savings.
+</p>
+
+</div>
+
+<div class="offer-card">
+
+<h2>🚚 Free Delivery Offers</h2>
+
+<p>
+Free delivery benefits will be available on selected orders in the future.
+</p>
+
+</div>
+
+<div class="offer-card">
+
+<h2>💰 Cashback Offers</h2>
+
+<p>
+Upcoming cashback rewards and shopping benefits are coming soon.
+</p>
+
+</div>
+
+<div class="offer-card">
+
+<h2>🛒 Combo Deals</h2>
+
+<p>
+Bundle offers on groceries and household items will be launched soon.
+</p>
+
+</div>
+<div id="offersContainer">
+    <script>
+
+let offers =
+JSON.parse(localStorage.getItem("offers"))
+|| [];
+
+let container =
+document.getElementById("offersContainer");
+
+if(offers.length === 0){
+
+container.innerHTML =
+
+`
+<div class="no-offers">
+No Offers Available
+</div>
+`;
+
+}
+
+else{
+
+offers.forEach(offer=>{
+
+container.innerHTML += `
+
+<div class="offer-card">
+
+<h2>
+🎁 ${offer.offerName}
+</h2>
+
+<p>
+Coupon Code:
+<b>${offer.couponCode}</b>
+</p>
+
+<p>
+Discount:
+₹${offer.discount}
+</p>
+
+</div>
+
+`;
+
+});
+
+}
+
+</script>
+</div>
+
+<div class="offer-card">
+
+<h2>⭐ Loyalty Rewards</h2>
+
+<p>
+Regular customers will get exclusive rewards and special benefits.
+</p>
+
+</div>
+
+<div class="offer-card">
+
+<h2>🎉 Surprise Discounts</h2>
+
+<p>
+Keep checking EasyMart for surprise deals and seasonal discounts.
+</p>
+
+</div>
+
+</div>
+
+<div class="coming-soon">
+
+<h2>📢 Offers Coming Soon</h2>
+
+<p>
+Currently no active offers are available.
+Future offers and discounts can be added directly by the Admin Panel.
+</p>
+<button class="back-btn"
+onclick="window.location.href='index.html'">
+    ← Back
+</button>
+</div>
+
+</body>
+</html>

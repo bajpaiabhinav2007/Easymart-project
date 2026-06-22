@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Customer Management</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f5f7fa;
+}
+
+nav{
+background:#0f9d58;
+padding:15px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+color:white;
+}
+
+.logo{
+font-size:28px;
+font-weight:700;
+}
+
+.dashboard-btn{
+background:white;
+color:#0f9d58;
+border:none;
+padding:10px 20px;
+border-radius:8px;
+cursor:pointer;
+font-weight:600;
+cursor:pointer;
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:40px auto;
+}
+
+h1{
+text-align:center;
+color:#0f9d58;
+margin-bottom:30px;
+}
+
+.customer-card{
+background:white;
+padding:20px;
+border-radius:15px;
+margin-bottom:20px;
+box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+.customer-card h3{
+color:#0f9d58;
+margin-bottom:10px;
+}
+
+.customer-card p{
+margin:8px 0;
+}
+
+.delete-btn{
+background:#ff4d4d;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:8px;
+cursor:pointer;
+margin-top:10px;
+}
+
+.empty{
+text-align:center;
+font-size:24px;
+padding:80px;
+color:gray;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+👥 Customer Management
+</div>
+
+<button
+class="dashboard-btn"
+onclick="window.location.href='admin dashboard.html'">
+
+🏠 Dashboard
+
+</button>
+
+</nav>
+
+<div class="container">
+
+<h1>
+All Customers
+</h1>
+
+<div id="customersContainer">
+
+</div>
+
+</div>
+
+<script>
+
+let orders =
+JSON.parse(localStorage.getItem("orders"))
+|| [];
+
+let customers = {};
+
+orders.forEach(order=>{
+
+if(!customers[order.mobile]){
+
+customers[order.mobile]={
+
+name:
+order.customerName,
+
+mobile:
+order.mobile,
+
+orders:0,
+
+spent:0,
+
+lastOrder:
+order.date
+
+};
+
+}
+
+customers[order.mobile].orders++;
+
+customers[order.mobile].spent +=
+Number(order.finalTotal || 0);
+
+customers[order.mobile].lastOrder =
+order.date;
+
+});
+
+let container =
+document.getElementById("customersContainer");
+
+let customerList =
+Object.values(customers);
+
+if(customerList.length===0){
+
+container.innerHTML=`
+
+<div class="empty">
+
+👤 No Customers Found
+
+</div>
+
+`;
+
+}
+
+else{
+
+customerList.forEach(customer=>{
+
+container.innerHTML += `
+
+<div class="customer-card">
+
+<h3>
+${customer.name}
+</h3>
+
+<p>
+📞 Mobile:
+${customer.mobile}
+</p>
+
+<p>
+📦 Total Orders:
+${customer.orders}
+</p>
+
+<p>
+💰 Total Spend:
+₹${customer.spent}
+</p>
+
+<p>
+📅 Last Order:
+${customer.lastOrder}
+</p>
+
+</div>
+
+`;
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
+

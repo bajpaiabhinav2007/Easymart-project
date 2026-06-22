@@ -1,0 +1,347 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Delivery Management</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f5f7fa;
+}
+
+nav{
+background:#0f9d58;
+padding:15px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+color:white;
+}
+
+.logo{
+font-size:28px;
+font-weight:700;
+}
+
+.dashboard-btn{
+background:white;
+color:#0f9d58;
+border:none;
+padding:10px 20px;
+border-radius:8px;
+cursor:pointer;
+font-weight:600;
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:40px auto;
+}
+
+h1{
+text-align:center;
+color:#0f9d58;
+margin-bottom:30px;
+}
+
+.form-box{
+background:white;
+padding:20px;
+border-radius:15px;
+margin-bottom:30px;
+box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+.form-box input,
+.form-box select{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:1px solid #ddd;
+border-radius:8px;
+}
+
+.add-btn{
+background:#0f9d58;
+color:white;
+border:none;
+padding:12px 20px;
+border-radius:8px;
+cursor:pointer;
+font-weight:600;
+}
+
+.delivery-card{
+background:white;
+padding:20px;
+border-radius:15px;
+margin-bottom:20px;
+box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+.delivery-card h3{
+color:#0f9d58;
+margin-bottom:10px;
+}
+
+.delivery-card p{
+margin:8px 0;
+}
+
+.delete-btn{
+background:#ff4d4d;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:8px;
+cursor:pointer;
+margin-top:10px;
+}
+
+.empty{
+text-align:center;
+font-size:24px;
+color:gray;
+padding:50px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+🚚 Delivery Management
+</div>
+
+<button
+class="dashboard-btn"
+onclick="window.location.href='admin dashboard.html'">
+
+🏠 Dashboard
+
+</button>
+
+</nav>
+
+<div class="container">
+
+<h1>
+Manage Delivery Boys
+</h1>
+
+<div class="form-box">
+
+<input
+type="text"
+id="boyName"
+placeholder="Delivery Boy Name">
+
+<input
+type="text"
+id="boyMobile"
+placeholder="Mobile Number">
+
+<input
+type="text"
+id="boyArea"
+placeholder="Assigned Area">
+
+<select id="boyStatus">
+
+<option value="Active">
+Active
+</option>
+
+<option value="Inactive">
+Inactive
+</option>
+
+</select>
+
+<button
+class="add-btn"
+onclick="addDeliveryBoy()">
+
+➕ Add Delivery Boy
+
+</button>
+
+</div>
+
+<div id="deliveryContainer">
+
+</div>
+
+</div>
+
+<script>
+
+let deliveryBoys =
+JSON.parse(
+localStorage.getItem("deliveryBoys")
+)
+|| [];
+
+displayDeliveryBoys();
+
+function addDeliveryBoy(){
+
+let name =
+document.getElementById("boyName").value;
+
+let mobile =
+document.getElementById("boyMobile").value;
+
+let area =
+document.getElementById("boyArea").value;
+
+let status =
+document.getElementById("boyStatus").value;
+
+if(
+name==="" ||
+mobile==="" ||
+area===""
+){
+alert(
+"Please fill all fields"
+);
+return;
+}
+
+deliveryBoys.push({
+
+name:name,
+mobile:mobile,
+area:area,
+status:status
+
+});
+
+localStorage.setItem(
+"deliveryBoys",
+JSON.stringify(deliveryBoys)
+);
+
+clearForm();
+
+displayDeliveryBoys();
+
+}
+
+function displayDeliveryBoys(){
+
+let container =
+document.getElementById("deliveryContainer");
+
+container.innerHTML = "";
+
+if(deliveryBoys.length===0){
+
+container.innerHTML =
+
+`<div class="empty">
+
+🚚 No Delivery Boys Added
+
+</div>`;
+
+return;
+
+}
+
+deliveryBoys.forEach((boy,index)=>{
+
+container.innerHTML += `
+
+<div class="delivery-card">
+
+<h3>
+${boy.name}
+</h3>
+
+<p>
+📞 Mobile:
+${boy.mobile}
+</p>
+
+<p>
+📍 Area:
+${boy.area}
+</p>
+
+<p>
+📌 Status:
+${boy.status}
+</p>
+
+<button
+class="delete-btn"
+onclick="deleteDeliveryBoy(${index})">
+
+🗑 Delete
+
+</button>
+
+</div>
+
+`;
+
+});
+
+}
+
+function deleteDeliveryBoy(index){
+
+if(confirm(
+"Delete Delivery Boy?"
+)){
+
+deliveryBoys.splice(index,1);
+
+localStorage.setItem(
+"deliveryBoys",
+JSON.stringify(deliveryBoys)
+);
+
+displayDeliveryBoys();
+
+}
+
+}
+
+function clearForm(){
+
+document.getElementById("boyName").value="";
+document.getElementById("boyMobile").value="";
+document.getElementById("boyArea").value="";
+
+}
+
+</script>
+
+</body>
+</html>
+

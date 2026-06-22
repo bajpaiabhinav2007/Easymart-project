@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Delivery Dashboard</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:#f5f7fa;
+}
+
+nav{
+background:#0f9d58;
+color:white;
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+}
+
+.logout-btn{
+background:red;
+color:white;
+border:none;
+padding:10px 20px;
+cursor:pointer;
+border-radius:8px;
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:30px auto;
+}
+
+.welcome{
+background:white;
+padding:25px;
+border-radius:15px;
+box-shadow:0 4px 15px rgba(0,0,0,.08);
+margin-bottom:30px;
+}
+
+.stats{
+display:grid;
+grid-template-columns:
+repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+padding:30px;
+text-align:center;
+border-radius:15px;
+box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+.card h2{
+font-size:40px;
+color:#0f9d58;
+margin-bottom:10px;
+}
+
+.action-btn{
+margin-top:30px;
+text-align:center;
+}
+
+.action-btn button{
+background:#0f9d58;
+color:white;
+border:none;
+padding:15px 30px;
+border-radius:10px;
+cursor:pointer;
+font-size:18px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+🚚 Delivery Dashboard
+</div>
+
+<button
+class="logout-btn"
+onclick="logout()">
+
+Logout
+
+</button>
+
+</nav>
+
+<div class="container">
+
+<div class="welcome">
+
+<h2 id="welcomeText">
+Welcome
+</h2>
+
+</div>
+
+<div class="stats">
+
+<div class="card">
+
+<h2 id="totalOrders">
+0
+</h2>
+
+<p>
+Assigned Orders
+</p>
+
+</div>
+
+<div class="card">
+
+<h2 id="pendingOrders">
+0
+</h2>
+
+<p>
+Pending Orders
+</p>
+
+</div>
+
+<div class="card">
+
+<h2 id="deliveredOrders">
+0
+</h2>
+
+<p>
+Delivered Orders
+</p>
+
+</div>
+
+</div>
+
+<div class="action-btn">
+
+<button
+onclick="window.location.href='deliveryorders.html'">
+
+📦 View My Orders
+
+</button>
+
+<button
+onclick="window.location.href='delivery history.html'">
+
+📜 Delivery History
+
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+let boy =
+JSON.parse(
+localStorage.getItem(
+"loggedDeliveryBoy"
+)
+);
+
+if(!boy){
+
+window.location.href =
+"deliverylogin.html";
+
+}
+
+document.getElementById(
+"welcomeText"
+).innerText =
+"Welcome, " + boy.name;
+
+// All Orders
+
+let orders =
+JSON.parse(
+localStorage.getItem("orders")
+)
+|| [];
+
+// Sirf Assigned Orders
+
+let myOrders =
+orders.filter(order =>
+
+order.deliveryBoyMobile ===
+boy.mobile
+
+);
+
+// Counts
+
+let pending = 0;
+let delivered = 0;
+
+myOrders.forEach(order=>{
+
+if(
+order.status === "Delivered"
+){
+
+delivered++;
+
+}
+else{
+
+pending++;
+
+}
+
+});
+
+// Dashboard Data
+
+document.getElementById(
+"totalOrders"
+).innerText =
+myOrders.length;
+
+document.getElementById(
+"pendingOrders"
+).innerText =
+pending;
+
+document.getElementById(
+"deliveredOrders"
+).innerText =
+delivered;
+
+// Logout
+
+function logout(){
+
+localStorage.removeItem(
+"loggedDeliveryBoy"
+);
+
+window.location.href =
+"deliverylogin.html";
+
+}
+
+</script>
+
+
+
+</body>
+</html>
+

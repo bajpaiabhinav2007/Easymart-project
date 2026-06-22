@@ -1,0 +1,270 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sales Report</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:#f5f7fa;
+}
+
+nav{
+background:#0f9d58;
+color:white;
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+}
+
+.back-btn{
+background:white;
+color:#0f9d58;
+border:none;
+padding:10px 20px;
+border-radius:8px;
+cursor:pointer;
+font-weight:600;
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:30px auto;
+}
+
+.title{
+text-align:center;
+color:#0f9d58;
+margin-bottom:30px;
+}
+
+.stats{
+display:grid;
+grid-template-columns:
+repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+padding:25px;
+border-radius:15px;
+text-align:center;
+box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+.card h2{
+font-size:35px;
+color:#0f9d58;
+margin-bottom:10px;
+}
+
+.report-box{
+background:white;
+margin-top:30px;
+padding:25px;
+border-radius:15px;
+box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+.report-box p{
+margin:10px 0;
+font-size:18px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+📊 Sales Report
+</div>
+
+<button
+class="back-btn"
+onclick="window.location.href='admin dashboard.html'">
+
+⬅ Dashboard
+
+</button>
+
+</nav>
+
+<div class="container">
+
+<h1 class="title">
+EasyMart Sales Analytics
+</h1>
+
+<div class="stats">
+
+<div class="card">
+<h2 id="totalOrders">0</h2>
+<p>Total Orders</p>
+</div>
+
+<div class="card">
+<h2 id="deliveredOrders">0</h2>
+<p>Delivered Orders</p>
+</div>
+
+<div class="card">
+<h2 id="pendingOrders">0</h2>
+<p>Pending Orders</p>
+</div>
+
+<div class="card">
+<h2 id="totalRevenue">₹0</h2>
+<p>Total Revenue</p>
+</div>
+
+<div class="card">
+<h2 id="totalCustomers">0</h2>
+<p>Total Customers</p>
+</div>
+
+<div class="card">
+<h2 id="averageOrder">₹0</h2>
+<p>Average Order Value</p>
+</div>
+
+</div>
+
+<div class="report-box">
+
+<h2>📈 Summary</h2>
+
+<p id="summary1"></p>
+<p id="summary2"></p>
+<p id="summary3"></p>
+
+</div>
+
+</div>
+
+<script>
+
+let orders =
+JSON.parse(
+localStorage.getItem("orders")
+)
+|| [];
+
+let totalRevenue = 0;
+let deliveredOrders = 0;
+let pendingOrders = 0;
+
+let customers = [];
+
+orders.forEach(order=>{
+
+totalRevenue +=
+Number(order.finalTotal || 0);
+
+if(
+order.mobile &&
+!customers.includes(order.mobile)
+){
+customers.push(order.mobile);
+}
+
+if(
+order.status === "Delivered"
+){
+deliveredOrders++;
+}
+else{
+pendingOrders++;
+}
+
+});
+
+let averageOrder = 0;
+
+if(orders.length > 0){
+
+averageOrder =
+Math.round(
+totalRevenue / orders.length
+);
+
+}
+
+document.getElementById(
+"totalOrders"
+).innerText =
+orders.length;
+
+document.getElementById(
+"deliveredOrders"
+).innerText =
+deliveredOrders;
+
+document.getElementById(
+"pendingOrders"
+).innerText =
+pendingOrders;
+
+document.getElementById(
+"totalRevenue"
+).innerText =
+"₹" + totalRevenue;
+
+document.getElementById(
+"totalCustomers"
+).innerText =
+customers.length;
+
+document.getElementById(
+"averageOrder"
+).innerText =
+"₹" + averageOrder;
+
+document.getElementById(
+"summary1"
+).innerText =
+"Total Revenue Generated: ₹" +
+totalRevenue;
+
+document.getElementById(
+"summary2"
+).innerText =
+"Total Customers Served: " +
+customers.length;
+
+document.getElementById(
+"summary3"
+).innerText =
+"Delivered Orders: " +
+deliveredOrders +
+" / " +
+orders.length;
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EasyMart Cart</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f5f7fa;
+}
+
+/* Navbar */
+
+nav{
+background:#0f9d58;
+padding:15px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+color:white;
+box-shadow:0 3px 10px rgba(0,0,0,.1);
+}
+
+.logo{
+font-size:28px;
+font-weight:700;
+}
+
+.back-btn{
+background:white;
+color:#0f9d58;
+border:none;
+padding:10px 20px;
+border-radius:8px;
+cursor:pointer;
+font-weight:600;
+}
+
+/* Header */
+
+.cart-header{
+padding:30px 8%;
+}
+
+.cart-header h1{
+font-size:32px;
+margin-bottom:10px;
+}
+
+.cart-header p{
+color:gray;
+}
+
+/* Cart Container */
+
+.cart-container{
+padding:0 8%;
+}
+
+.cart-item{
+background:white;
+padding:20px;
+border-radius:15px;
+margin-bottom:15px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+.product-info h3{
+margin-bottom:5px;
+}
+
+.product-info p{
+color:gray;
+}
+
+.price{
+font-size:20px;
+font-weight:600;
+color:#0f9d58;
+}
+
+/* Summary */
+
+.summary{
+background:white;
+margin:30px 8%;
+padding:25px;
+border-radius:15px;
+box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+.summary h2{
+margin-bottom:15px;
+}
+
+.summary-row{
+display:flex;
+justify-content:space-between;
+margin-bottom:10px;
+}
+
+.total{
+font-size:24px;
+font-weight:700;
+color:#0f9d58;
+}
+
+/* Buttons */
+
+.buttons{
+display:flex;
+gap:15px;
+margin-top:20px;
+flex-wrap:wrap;
+}
+
+.checkout-btn{
+background:#0f9d58;
+color:white;
+border:none;
+padding:12px 25px;
+border-radius:10px;
+cursor:pointer;
+font-size:16px;
+font-weight:600;
+}
+
+.clear-btn{
+background:#ff4d4d;
+color:white;
+border:none;
+padding:12px 25px;
+border-radius:10px;
+cursor:pointer;
+font-size:16px;
+font-weight:600;
+}
+
+.shop-btn{
+background:#f4c430;
+color:black;
+border:none;
+padding:12px 25px;
+border-radius:10px;
+cursor:pointer;
+font-size:16px;
+font-weight:600;
+}
+
+.empty{
+text-align:center;
+padding:80px 20px;
+font-size:24px;
+color:gray;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+EasyMart
+</div>
+
+<button class="back-btn"
+onclick="window.location.href='product.html'">
+← Continue Shopping
+</button>
+
+</nav>
+
+<div class="cart-header">
+
+<h1>🛒 My Cart</h1>
+
+<p>Your selected grocery items</p>
+
+</div>
+
+<div id="cartContainer"
+class="cart-container">
+</div>
+
+<div class="summary">
+
+<h2>Order Summary</h2>
+
+<div class="summary-row">
+<span>Total Items</span>
+<span id="totalItems">0</span>
+</div>
+
+<div class="summary-row">
+    <span>Delivery Charge</span>
+    <span id="deliveryCharge">₹0</span>
+</div>
+
+<div class="summary-row total">
+<span>Total Amount</span>
+<span id="totalAmount">₹0</span>
+</div>
+
+<div class="buttons">
+
+<button  onclick="window.location.href='checkout.html'"
+class="checkout-btn">
+Proceed To Checkout
+</button>
+
+<button class="clear-btn"
+onclick="clearCart()">
+Clear Cart
+</button>
+
+<button class="shop-btn"
+onclick="window.location.href='product.html'">
+Add More Items
+</button>
+
+</div>
+
+
+
+</div>
+
+
+
+<script>
+
+
+
+
+let cart =
+JSON.parse(localStorage.getItem("cart"))
+|| [];
+
+let container =
+document.getElementById("cartContainer");
+
+let totalAmount = 0;
+
+container.innerHTML = "";
+
+if(cart.length === 0){
+
+container.innerHTML =
+
+`<div class="empty">
+
+🛒 Cart is Empty
+
+</div>`;
+
+}
+else{
+
+cart.forEach((item,index)=>{
+
+let price = item.price || 0;
+
+if(!item.quantity){
+item.quantity = 1;
+}
+
+totalAmount += price * item.quantity;
+
+container.innerHTML += `
+
+<div class="cart-item">
+
+<div class="product-info">
+
+<h3>${item.name}</h3>
+
+<p>${item.variant}</p>
+
+</div>
+
+<div style="display:flex;align-items:center;gap:10px;">
+
+<button onclick="decreaseQty(${index})">
+-
+</button>
+
+<span style="font-weight:bold;">
+${item.quantity}
+</span>
+
+<button onclick="increaseQty(${index})">
++
+</button>
+
+<div class="price">
+₹${price * item.quantity}
+</div>
+
+<button
+onclick="removeItem(${index})"
+style="
+background:red;
+color:white;
+border:none;
+padding:8px 12px;
+border-radius:8px;
+cursor:pointer;
+">
+Delete
+</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+}
+
+document.getElementById("totalItems")
+.innerText = cart.length;
+
+document.getElementById("totalAmount")
+.innerText = "₹" + totalAmount;
+
+document.getElementById("totalItems")
+.innerText = cart.length;
+
+let deliveryCharge = 0;
+
+if(totalAmount < 299 && totalAmount > 0){
+    deliveryCharge = 20;
+}
+
+let finalTotal =
+totalAmount + deliveryCharge;
+
+document.getElementById("deliveryCharge")
+.innerText =
+deliveryCharge === 0 ? "FREE" : "₹20";
+
+document.getElementById("totalAmount")
+.innerText = "₹" + finalTotal;
+
+function clearCart(){
+
+if(confirm(
+"Are you sure you want to clear cart?"
+)){
+
+localStorage.removeItem("cart");
+
+location.reload();
+
+}
+
+}
+
+function removeItem(index){
+
+let cart =
+JSON.parse(localStorage.getItem("cart"))
+|| [];
+
+cart.splice(index,1);
+
+localStorage.setItem(
+"cart",
+JSON.stringify(cart)
+);
+
+location.reload();
+
+}
+
+function increaseQty(index){
+
+let cart =
+JSON.parse(localStorage.getItem("cart"))
+|| [];
+
+if(!cart[index].quantity){
+
+cart[index].quantity = 1;
+
+}
+
+cart[index].quantity++;
+
+localStorage.setItem(
+"cart",
+JSON.stringify(cart)
+);
+
+location.reload();
+
+}
+
+function decreaseQty(index){
+
+let cart =
+JSON.parse(localStorage.getItem("cart"))
+|| [];
+
+if(!cart[index].quantity){
+
+cart[index].quantity = 1;
+
+}
+
+if(cart[index].quantity > 1){
+
+cart[index].quantity--;
+
+}
+else{
+
+cart.splice(index,1);
+
+}
+
+localStorage.setItem(
+"cart",
+JSON.stringify(cart)
+);
+
+location.reload();
+
+}
+
+</script>
+
+</body>
+
+</html>

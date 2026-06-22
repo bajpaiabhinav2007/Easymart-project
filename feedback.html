@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Feedback</title>
+<style>
+body{
+font-family:Poppins,sans-serif;
+background:#f5f7fa;
+padding:30px;
+}
+.form{
+background:white;
+padding:20px;
+border-radius:10px;
+max-width:600px;
+margin:auto;
+}
+input,select,textarea{
+width:100%;
+padding:10px;
+margin:10px 0;
+}
+button{
+background:#0f9d58;
+color:white;
+border:none;
+padding:12px;
+cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="form">
+
+<h1>⭐ Feedback</h1>
+
+<input type="text" id="name"
+placeholder="Your Name">
+
+<select id="rating">
+
+<option>5 Star</option>
+<option>4 Star</option>
+<option>3 Star</option>
+<option>2 Star</option>
+<option>1 Star</option>
+
+</select>
+
+<textarea
+id="message"
+placeholder="Write Feedback">
+</textarea>
+
+<button onclick="submitFeedback()">
+Submit Feedback
+</button>
+
+</div>
+
+<script>
+
+function submitFeedback(){
+
+let feedbacks =
+JSON.parse(localStorage.getItem("feedbacks"))
+|| [];
+
+feedbacks.push({
+
+name:
+document.getElementById("name").value,
+
+rating:
+document.getElementById("rating").value,
+
+message:
+document.getElementById("message").value,
+
+date:
+new Date().toLocaleString()
+
+});
+
+localStorage.setItem(
+"feedbacks",
+JSON.stringify(feedbacks)
+);
+
+alert("✅ Feedback Submitted");
+
+location.reload();
+
+}
+
+</script>
+
+</body>
+</html>
+

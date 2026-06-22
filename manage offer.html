@@ -1,0 +1,294 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Manage Offers</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:#f5f7fa;
+}
+
+nav{
+background:#16a34a;
+color:white;
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+}
+
+.back-btn{
+background:white;
+color:#16a34a;
+border:none;
+padding:10px 20px;
+border-radius:8px;
+cursor:pointer;
+font-weight:600;
+}
+
+.container{
+width:90%;
+max-width:1000px;
+margin:30px auto;
+}
+
+.form-box{
+background:white;
+padding:20px;
+border-radius:15px;
+box-shadow:0 5px 20px rgba(0,0,0,.08);
+margin-bottom:30px;
+}
+
+.form-box h2{
+margin-bottom:20px;
+color:#16a34a;
+}
+
+input{
+width:100%;
+padding:12px;
+margin-bottom:15px;
+border:1px solid #ccc;
+border-radius:8px;
+}
+
+.add-btn{
+width:100%;
+padding:12px;
+background:#16a34a;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-size:16px;
+}
+
+.offer-card{
+background:white;
+padding:20px;
+margin-bottom:15px;
+border-radius:15px;
+box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+.offer-card h3{
+color:#16a34a;
+margin-bottom:10px;
+}
+
+.delete-btn{
+background:red;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:8px;
+cursor:pointer;
+margin-top:10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+🎁 Manage Offers
+</div>
+
+<button
+class="back-btn"
+onclick="window.location.href='admin dashboard.html'">
+
+⬅ Dashboard
+
+</button>
+
+</nav>
+
+<div class="container">
+
+<div class="form-box">
+
+<h2>Add New Offer</h2>
+
+<input
+type="text"
+id="offerName"
+placeholder="Offer Name">
+
+<input
+type="text"
+id="couponCode"
+placeholder="Coupon Code">
+
+<input
+type="number"
+id="discount"
+placeholder="Discount Amount">
+
+<button
+class="add-btn"
+onclick="addOffer()">
+
+➕ Add Offer
+
+</button>
+
+</div>
+
+<div id="offersContainer">
+
+</div>
+
+</div>
+
+<script>
+
+let offers =
+JSON.parse(localStorage.getItem("offers"))
+|| [];
+
+displayOffers();
+
+function addOffer(){
+
+let offerName =
+document.getElementById("offerName").value;
+
+let couponCode =
+document.getElementById("couponCode").value;
+
+let discount =
+document.getElementById("discount").value;
+
+if(
+offerName === "" ||
+couponCode === "" ||
+discount === ""
+){
+alert("Fill all fields");
+return;
+}
+
+offers.push({
+
+offerName,
+couponCode,
+discount
+
+});
+
+localStorage.setItem(
+"offers",
+JSON.stringify(offers)
+);
+
+document.getElementById("offerName").value = "";
+document.getElementById("couponCode").value = "";
+document.getElementById("discount").value = "";
+
+displayOffers();
+
+alert("✅ Offer Added");
+
+}
+
+function displayOffers(){
+
+let container =
+document.getElementById("offersContainer");
+
+container.innerHTML = "";
+
+if(offers.length === 0){
+
+container.innerHTML =
+"<h3>No Offers Available</h3>";
+
+return;
+
+}
+
+offers.forEach((offer,index)=>{
+
+container.innerHTML += `
+
+<div class="offer-card">
+
+<h3>
+${offer.offerName}
+</h3>
+
+<p>
+🎟 Coupon:
+<b>${offer.couponCode}</b>
+</p>
+
+<p>
+💸 Discount:
+₹${offer.discount}
+</p>
+
+<button
+class="delete-btn"
+onclick="deleteOffer(${index})">
+
+🗑 Delete
+
+</button>
+
+</div>
+
+`;
+
+});
+
+}
+
+function deleteOffer(index){
+
+if(confirm("Delete this offer?")){
+
+offers.splice(index,1);
+
+localStorage.setItem(
+"offers",
+JSON.stringify(offers)
+);
+
+displayOffers();
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>
+

@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Notifications</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:#f5f7fa;
+}
+
+nav{
+background:#0f9d58;
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+color:white;
+}
+
+.logo{
+font-size:28px;
+font-weight:700;
+}
+
+.home-btn{
+background:white;
+color:#0f9d58;
+border:none;
+padding:10px 20px;
+border-radius:8px;
+cursor:pointer;
+font-weight:600;
+}
+
+.container{
+width:90%;
+max-width:1000px;
+margin:30px auto;
+}
+
+.heading{
+text-align:center;
+color:#0f9d58;
+margin-bottom:25px;
+}
+
+.notification-card{
+background:white;
+padding:20px;
+margin-bottom:15px;
+border-radius:15px;
+box-shadow:0 4px 15px rgba(0,0,0,.08);
+border-left:5px solid #0f9d58;
+}
+
+.notification-card h3{
+margin-bottom:8px;
+color:#0f9d58;
+}
+
+.notification-card p{
+margin-bottom:8px;
+}
+
+.notification-card small{
+color:gray;
+}
+
+.empty{
+text-align:center;
+padding:80px;
+font-size:24px;
+color:gray;
+}
+
+.btn-box{
+text-align:center;
+margin-bottom:20px;
+}
+
+.clear-btn{
+background:red;
+color:white;
+border:none;
+padding:12px 20px;
+border-radius:8px;
+cursor:pointer;
+font-weight:600;
+}
+
+.clear-btn:hover{
+background:#cc0000;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+🔔 Notifications
+</div>
+
+<button
+class="home-btn"
+onclick="window.location.href='index.html'">
+
+🏠 Home
+
+</button>
+
+</nav>
+
+<div class="container">
+
+<h1 class="heading">
+My Notifications
+</h1>
+
+<div class="btn-box">
+
+<button
+class="clear-btn"
+onclick="clearNotifications()">
+
+🗑 Clear All
+
+</button>
+
+</div>
+
+<div id="notificationsContainer">
+
+</div>
+
+</div>
+
+<script>
+
+let notifications =
+JSON.parse(
+localStorage.getItem("notifications")
+)
+|| [];
+
+let container =
+document.getElementById(
+"notificationsContainer"
+);
+
+displayNotifications();
+
+function displayNotifications(){
+
+container.innerHTML = "";
+
+if(notifications.length === 0){
+
+container.innerHTML = `
+
+<div class="empty">
+
+🔕 No Notifications Found
+
+</div>
+
+`;
+
+return;
+
+}
+
+let reversedNotifications =
+[...notifications].reverse();
+
+reversedNotifications.forEach(note=>{
+
+container.innerHTML += `
+
+<div class="notification-card">
+
+<h3>
+${note.title}
+</h3>
+
+<p>
+${note.message}
+</p>
+
+<small>
+${note.date}
+</small>
+
+</div>
+
+`;
+
+});
+
+}
+
+function clearNotifications(){
+
+if(confirm(
+"Delete all notifications?"
+)){
+
+localStorage.removeItem(
+"notifications"
+);
+
+location.reload();
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>
+

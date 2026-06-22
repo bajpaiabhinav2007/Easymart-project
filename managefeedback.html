@@ -1,0 +1,249 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Manage Feedback</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f5f7fa;
+}
+
+nav{
+background:#0f9d58;
+padding:15px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+color:white;
+}
+
+.logo{
+font-size:28px;
+font-weight:700;
+}
+
+.dashboard-btn{
+background:white;
+color:#0f9d58;
+border:none;
+padding:10px 20px;
+border-radius:8px;
+cursor:pointer;
+font-weight:600;
+}
+
+.container{
+width:90%;
+max-width:1100px;
+margin:40px auto;
+}
+
+h1{
+text-align:center;
+color:#0f9d58;
+margin-bottom:30px;
+}
+
+.feedback-card{
+background:white;
+padding:20px;
+border-radius:15px;
+margin-bottom:20px;
+box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+.feedback-card h3{
+color:#0f9d58;
+margin-bottom:10px;
+}
+
+.feedback-card p{
+margin:8px 0;
+}
+
+.rating{
+font-size:18px;
+font-weight:600;
+color:#ff9800;
+}
+
+.delete-btn{
+background:#ff4d4d;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:8px;
+cursor:pointer;
+font-weight:600;
+margin-top:15px;
+}
+
+.delete-btn:hover{
+background:#e60000;
+}
+
+.empty{
+text-align:center;
+font-size:24px;
+color:gray;
+padding:80px 20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+⭐ EasyMart Admin
+</div>
+
+<button
+class="dashboard-btn"
+onclick="window.location.href='admin dashboard.html'">
+
+🏠 Dashboard
+
+</button>
+
+</nav>
+
+<div class="container">
+
+<h1>
+Customer Feedback
+</h1>
+
+<div id="feedbackContainer">
+
+</div>
+
+</div>
+
+<script>
+
+let feedbacks =
+JSON.parse(localStorage.getItem("feedbacks"))
+|| [];
+
+let container =
+document.getElementById("feedbackContainer");
+
+displayFeedbacks();
+
+function displayFeedbacks(){
+
+container.innerHTML = "";
+
+if(feedbacks.length === 0){
+
+container.innerHTML = `
+
+<div class="empty">
+
+⭐ No Feedback Found
+
+</div>
+
+`;
+
+return;
+
+}
+
+feedbacks.reverse().forEach((feedback,index)=>{
+
+container.innerHTML += `
+
+<div class="feedback-card">
+
+<h3>
+📝 Feedback #${feedbacks.length - index}
+</h3>
+
+<p>
+👤 <b>Name:</b>
+${feedback.name}
+</p>
+
+<p class="rating">
+⭐ <b>Rating:</b>
+${feedback.rating}
+</p>
+
+<p>
+💬 <b>Feedback:</b>
+${feedback.message}
+</p>
+
+<p>
+📅 <b>Date:</b>
+${feedback.date}
+</p>
+
+<button
+class="delete-btn"
+onclick="deleteFeedback(${feedbacks.length - 1 - index})">
+
+🗑 Delete Feedback
+
+</button>
+
+</div>
+
+`;
+
+});
+
+}
+
+function deleteFeedback(index){
+
+if(confirm(
+"Delete this feedback?"
+)){
+
+let feedbacks =
+JSON.parse(localStorage.getItem("feedbacks"))
+|| [];
+
+feedbacks.splice(index,1);
+
+localStorage.setItem(
+"feedbacks",
+JSON.stringify(feedbacks)
+);
+
+location.reload();
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>
+

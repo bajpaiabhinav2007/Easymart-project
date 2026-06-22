@@ -1,0 +1,287 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Delivery History</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:#f5f7fa;
+}
+
+nav{
+background:#0f9d58;
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+color:white;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+}
+
+.back-btn{
+background:white;
+color:#0f9d58;
+border:none;
+padding:10px 20px;
+border-radius:8px;
+cursor:pointer;
+font-weight:600;
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:30px auto;
+}
+
+.title{
+text-align:center;
+color:#0f9d58;
+margin-bottom:30px;
+}
+
+.order-card{
+background:white;
+padding:20px;
+margin-bottom:20px;
+border-radius:15px;
+box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+.order-card h3{
+color:#0f9d58;
+margin-bottom:10px;
+}
+
+.order-card p{
+margin:8px 0;
+}
+
+.empty{
+text-align:center;
+font-size:24px;
+color:gray;
+padding:80px;
+}
+
+.summary{
+background:white;
+padding:20px;
+border-radius:15px;
+margin-bottom:20px;
+text-align:center;
+box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+.summary h2{
+color:#0f9d58;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+📦 Delivery History
+</div>
+
+<button
+class="back-btn"
+onclick="window.location.href='deliverydashboard.html'">
+
+⬅ Dashboard
+
+</button>
+
+</nav>
+
+<div class="container">
+
+<h1 class="title">
+
+Delivered Orders
+
+</h1>
+
+<div class="summary">
+
+<h2 id="totalDelivered">
+
+0
+
+</h2>
+
+<p>
+
+Total Delivered Orders
+
+</p>
+
+</div>
+
+<div id="historyContainer">
+
+</div>
+
+</div>
+
+<script>
+
+let deliveryBoy =
+JSON.parse(
+localStorage.getItem(
+"loggedDeliveryBoy"
+)
+);
+
+if(!deliveryBoy){
+
+window.location.href =
+"deliverylogin.html";
+
+}
+
+let orders =
+JSON.parse(
+localStorage.getItem("orders")
+)
+|| [];
+
+// Sirf delivered orders
+
+let deliveredOrders =
+orders.filter(order =>
+
+order.deliveryBoyMobile ===
+deliveryBoy.mobile
+
+&&
+
+order.status ===
+"Delivered"
+
+);
+
+document.getElementById(
+"totalDelivered"
+).innerText =
+deliveredOrders.length;
+
+let container =
+document.getElementById(
+"historyContainer"
+);
+
+if(deliveredOrders.length === 0){
+
+container.innerHTML =
+
+`<div class="empty">
+
+📭 No Delivered Orders Found
+
+</div>`;
+
+}
+
+else{
+
+deliveredOrders.reverse().forEach(order=>{
+
+container.innerHTML += `
+
+<div class="order-card">
+
+<h3>
+
+📦 Delivered Order
+
+</h3>
+
+<p>
+
+👤 Customer:
+${order.customerName}
+
+</p>
+
+<p>
+
+📞 Mobile:
+${order.mobile}
+
+</p>
+
+<p>
+
+📍 Address:
+${order.address}
+
+</p>
+
+<p>
+
+💰 Amount:
+₹${order.finalTotal}
+
+</p>
+
+<p>
+
+💳 Payment:
+${order.paymentMethod}
+
+</p>
+
+<p>
+
+📅 Date:
+${order.date}
+
+</p>
+
+<p>
+
+✅ Status:
+Delivered
+
+</p>
+
+</div>
+
+`;
+
+});
+
+}
+
+</script>
+
+</body>
+
+</html>
+

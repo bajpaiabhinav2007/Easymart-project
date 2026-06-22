@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Customer Profile</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:#f5f7fa;
+}
+
+nav{
+background:#0f9d58;
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+color:white;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+}
+
+.home-btn{
+background:white;
+color:#0f9d58;
+border:none;
+padding:10px 20px;
+border-radius:8px;
+cursor:pointer;
+font-weight:600;
+}
+
+.container{
+width:90%;
+max-width:600px;
+margin:40px auto;
+}
+
+.profile-card{
+background:white;
+padding:30px;
+border-radius:15px;
+box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+.profile-card h1{
+text-align:center;
+color:#0f9d58;
+margin-bottom:25px;
+}
+
+label{
+display:block;
+margin-top:15px;
+font-weight:600;
+}
+
+input,
+textarea{
+width:100%;
+padding:12px;
+margin-top:8px;
+border:1px solid #ccc;
+border-radius:8px;
+outline:none;
+}
+
+textarea{
+resize:none;
+height:100px;
+}
+
+.save-btn{
+width:100%;
+margin-top:25px;
+padding:12px;
+background:#0f9d58;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+font-size:16px;
+font-weight:600;
+}
+
+.save-btn:hover{
+background:#0b7d45;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+👤 My Profile
+</div>
+
+<button
+class="home-btn"
+onclick="window.location.href='index.html'">
+
+🏠 Home
+
+</button>
+
+</nav>
+
+<div class="container">
+
+<div class="profile-card">
+
+<h1>
+Customer Profile
+</h1>
+
+<label>
+Full Name
+</label>
+
+<input
+type="text"
+id="name"
+placeholder="Enter Your Name">
+
+<label>
+Mobile Number
+</label>
+
+<input
+type="text"
+id="mobile"
+placeholder="Enter Mobile Number">
+
+<label>
+Address
+</label>
+
+<textarea
+id="address"
+placeholder="Enter Address">
+</textarea>
+
+<button
+class="save-btn"
+onclick="saveProfile()">
+
+💾 Save Profile
+
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+// Load Existing Profile
+
+let profile =
+JSON.parse(
+localStorage.getItem("customerProfile")
+)
+|| {};
+
+document.getElementById("name").value =
+profile.name || "";
+
+document.getElementById("mobile").value =
+profile.mobile || "";
+
+document.getElementById("address").value =
+profile.address || "";
+
+// Save Profile
+
+function saveProfile(){
+
+let profileData = {
+
+name:
+document.getElementById("name").value,
+
+mobile:
+document.getElementById("mobile").value,
+
+address:
+document.getElementById("address").value
+
+};
+
+localStorage.setItem(
+"customerProfile",
+JSON.stringify(profileData)
+);
+
+alert(
+"✅ Profile Saved Successfully"
+);
+
+}
+
+</script>
+
+</body>
+</html>

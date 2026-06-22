@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Manage Queries</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f5f7fa;
+}
+
+nav{
+background:#0f9d58;
+padding:15px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+color:white;
+}
+
+.logo{
+font-size:28px;
+font-weight:700;
+}
+
+.dashboard-btn{
+background:white;
+color:#0f9d58;
+border:none;
+padding:10px 20px;
+border-radius:8px;
+cursor:pointer;
+font-weight:600;
+}
+
+.container{
+width:90%;
+max-width:1100px;
+margin:40px auto;
+}
+
+h1{
+text-align:center;
+color:#0f9d58;
+margin-bottom:30px;
+}
+
+.query-card{
+background:white;
+padding:20px;
+border-radius:15px;
+margin-bottom:20px;
+box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+.query-card h3{
+color:#0f9d58;
+margin-bottom:10px;
+}
+
+.query-card p{
+margin:8px 0;
+}
+
+.delete-btn{
+background:#ff4d4d;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:8px;
+cursor:pointer;
+font-weight:600;
+margin-top:15px;
+}
+
+.delete-btn:hover{
+background:#e60000;
+}
+
+.empty{
+text-align:center;
+font-size:24px;
+color:gray;
+padding:80px 20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+📩 EasyMart Admin
+</div>
+
+<button
+class="dashboard-btn"
+onclick="window.location.href='admin dashboard.html'">
+
+🏠 Dashboard
+
+</button>
+
+</nav>
+
+<div class="container">
+
+<h1>
+Customer Queries
+</h1>
+
+<div id="queriesContainer">
+
+</div>
+
+</div>
+
+<script>
+
+let queries =
+JSON.parse(localStorage.getItem("queries"))
+|| [];
+
+let container =
+document.getElementById("queriesContainer");
+
+displayQueries();
+
+function displayQueries(){
+
+container.innerHTML = "";
+
+if(queries.length === 0){
+
+container.innerHTML = `
+
+<div class="empty">
+
+📭 No Queries Found
+
+</div>
+
+`;
+
+return;
+
+}
+
+queries.reverse().forEach((query,index)=>{
+
+container.innerHTML += `
+
+<div class="query-card">
+
+<h3>
+📨 Query #${queries.length - index}
+</h3>
+
+<p>
+👤 <b>Name:</b>
+${query.name}
+</p>
+
+<p>
+📞 <b>Mobile:</b>
+${query.mobile}
+</p>
+
+<p>
+💬 <b>Message:</b>
+${query.message}
+</p>
+
+<p>
+📅 <b>Date:</b>
+${query.date}
+</p>
+
+<button
+class="delete-btn"
+onclick="deleteQuery(${queries.length - 1 - index})">
+
+🗑 Delete Query
+
+</button>
+
+</div>
+
+`;
+
+});
+
+}
+
+function deleteQuery(index){
+
+if(confirm(
+"Delete this query?"
+)){
+
+let queries =
+JSON.parse(localStorage.getItem("queries"))
+|| [];
+
+queries.splice(index,1);
+
+localStorage.setItem(
+"queries",
+JSON.stringify(queries)
+);
+
+location.reload();
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>
+

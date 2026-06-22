@@ -1,0 +1,355 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+background:#f8fafc;
+}
+
+/* Navbar */
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 80px;
+background:white;
+box-shadow:0 2px 15px rgba(0,0,0,.08);
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+font-size:30px;
+font-weight:bold;
+color:#16a34a;
+}
+
+.search-box input{
+width:350px;
+padding:12px;
+border-radius:8px;
+border:1px solid #ddd;
+}
+
+.nav-links a{
+margin:0 15px;
+text-decoration:none;
+color:#333;
+font-weight:600;
+}
+
+.login-btn,
+.cart-btn{
+padding:10px 18px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+margin-left:10px;
+}
+
+.login-btn{
+background:#16a34a;
+color:white;
+}
+
+.cart-btn{
+background:#facc15;
+}
+
+/* Hero */
+
+.hero{
+min-height:85vh;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:80px;
+background:linear-gradient(
+135deg,
+#22c55e,
+#84cc16,
+#facc15
+);
+}
+
+.hero-left{
+width:50%;
+color:white;
+}
+
+.tag{
+background:white;
+color:#16a34a;
+padding:10px 20px;
+border-radius:50px;
+font-weight:bold;
+}
+
+.hero-left h1{
+font-size:4rem;
+margin-top:25px;
+}
+
+.hero-left h1 span{
+color:#fff;
+}
+
+.hero-left p{
+margin-top:20px;
+font-size:1.2rem;
+line-height:1.8;
+}
+
+.hero-buttons{
+margin-top:30px;
+}
+
+.shop-btn,
+.explore-btn{
+padding:15px 30px;
+border:none;
+border-radius:10px;
+cursor:pointer;
+margin-right:10px;
+}
+
+.shop-btn{
+background:white;
+color:#16a34a;
+}
+
+.explore-btn{
+background:rgba(255,255,255,.2);
+color:white;
+}
+
+.hero-right img{
+width:550px;
+border-radius:20px;
+box-shadow:0 15px 40px rgba(0,0,0,.2);
+}
+
+/* Categories */
+
+.categories{
+padding:80px;
+}
+
+.categories h2{
+margin-bottom:30px;
+}
+
+.category-container{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.category-card{
+background:white;
+padding:20px 35px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+cursor:pointer;
+transition:.3s;
+}
+
+.category-card:hover{
+transform:translateY(-5px);
+}
+
+/* Products */
+
+.products{
+padding:80px;
+}
+
+.product-container{
+display:flex;
+gap:25px;
+flex-wrap:wrap;
+}
+
+.product-card{
+width:280px;
+background:white;
+padding:20px;
+border-radius:15px;
+box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+.product-card img{
+width:100%;
+height:220px;
+object-fit:cover;
+border-radius:10px;
+}
+
+.product-card h3{
+margin:15px 0;
+}
+
+.product-card select{
+width:100%;
+padding:10px;
+margin-bottom:10px;
+}
+
+.product-card p{
+font-size:22px;
+font-weight:bold;
+color:#16a34a;
+}
+
+.product-card button{
+width:100%;
+padding:12px;
+background:#16a34a;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+margin-top:10px;
+}
+
+/* Offer */
+
+.offer{
+margin:80px;
+padding:60px;
+text-align:center;
+border-radius:20px;
+background:linear-gradient(
+135deg,
+#22c55e,
+#84cc16
+);
+color:white;
+}
+
+/* Why */
+
+.why{
+padding:80px;
+}
+
+.why-container{
+display:flex;
+gap:20px;
+margin-top:30px;
+}
+
+.why-card{
+flex:1;
+padding:30px;
+background:white;
+text-align:center;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,.08);
+}
+
+/* Footer */
+
+footer{
+    background:#111827;
+    color:white;
+    margin-top:60px;
+}
+
+.footer-container{
+    display:grid;
+    grid-template-columns:
+    repeat(auto-fit,minmax(220px,1fr));
+
+    gap:40px;
+
+    padding:60px 80px;
+}
+
+.footer-section h2,
+.footer-section h3{
+    margin-bottom:20px;
+}
+
+.footer-section p{
+    color:#d1d5db;
+    line-height:1.8;
+}
+
+.footer-section a{
+    display:block;
+    text-decoration:none;
+
+    color:#d1d5db;
+
+    margin-bottom:12px;
+
+    transition:.3s;
+}
+
+.footer-section a:hover{
+    color:#22c55e;
+}
+
+.footer-bottom{
+    text-align:center;
+
+    padding:20px;
+
+    border-top:
+    1px solid rgba(255,255,255,.1);
+}
+
+/* social icons */
+
+.social-icons{
+    margin-top:15px;
+}
+
+.social-icons i{
+    font-size:22px;
+    margin-right:15px;
+    cursor:pointer;
+}
+
+.social-icons i:hover{
+    color:#22c55e;
+}
+
+.delivery-time{
+    background:white;
+    color:#0f9d58;
+    padding:10px 20px;
+    border-radius:25px;
+    font-weight:600;
+    font-size:15px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.shop-message{
+    text-align:left;
+    font-size:32px;
+    font-weight:700;
+    color:#0f9d58;
+    margin:40px auto 20px;
+    width:80%;
+    line-height:1.5;
+}
+
+.delivery-banner{
+    width:80%;
+    margin:25px auto;
+    background:#0f9d58;
+    color:white;
+    text-align:left;
+    padding:15px;
+    font-size:22px;
+    font-weight:600;
+    border-radius:12px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}

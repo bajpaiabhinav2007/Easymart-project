@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EasyMart Products</title>
+
+<link rel="stylesheet" href="product.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<nav>
+
+    <div class="logo">
+        EasyMart
+    </div>
+
+    <div class="search-box">
+
+        <i class="fa-solid fa-magnifying-glass"></i>
+
+<input type="text" id="searchInput" placeholder="Search Products">
+
+    </div>
+
+    <div class="nav-right">
+
+       <button id="locationBtn">
+    📍<span id="locationName"> Detect Location </span>
+</button>
+
+  <button onclick="orderOnWhatsApp()">
+💬 Order on WhatsApp
+</button>
+</div>
+
+      <button class="cart-btn"
+onclick="window.location.href='cart.html'">
+
+🛒
+<br>
+cart -
+<span id="cartCount">0</span>
+
+</button>
+<button class="back-btn"
+onclick="window.location.href='index.html'">
+    ← Back
+</button>
+
+    </div>
+
+</nav>
+
+<!-- Offer Banner -->
+
+<section class="offer-banner">
+
+    <h1>Fresh Groceries For Everyday Needs</h1>
+
+    <p>
+        Quality products at affordable prices.
+    </p>
+
+</section>
+
+<!-- Categories -->
+
+<section class="categories">
+
+    <button class="category-btn" data-category="all">All</button>
+    <button class="category-btn" data-category="grocery">Grocery</button>
+    <button class="category-btn" data-category="dairy">Dairy</button>
+    <button class="category-btn" data-category="snacks">Snacks</button>
+    <button class="category-btn" data-category="drinks">Drinks</button>
+    <button class="category-btn" data-category="personal-care">Personal Care</button>
+    <button class="category-btn" data-category="household">Household</button>
+
+</section>
+
+<!-- Products -->
+
+<section class="products">
+
+<div class="product-grid" id="productsContainer"></div>
+
+<!-- Product 1 -->
+
+
+
+
+
+
+
+
+
+</section>
+
+
+
+
+
+
+<script src="product.js"></script>
+<script>
+
+</script>
+</body>
+</html>

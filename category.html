@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EasyMart Categories</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f5f7fa;
+}
+
+nav{
+background:#0f9d58;
+color:white;
+padding:15px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-size:28px;
+font-weight:700;
+}
+
+.back-btn{
+background:white;
+color:#0f9d58;
+border:none;
+padding:10px 18px;
+border-radius:8px;
+cursor:pointer;
+font-weight:600;
+}
+
+.heading{
+text-align:center;
+padding:40px 20px;
+}
+
+.heading h1{
+font-size:35px;
+color:#333;
+}
+
+.category-container{
+width:90%;
+margin:auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+padding-bottom:50px;
+}
+
+.category-card{
+background:white;
+padding:30px;
+border-radius:15px;
+text-align:center;
+box-shadow:0 4px 15px rgba(0,0,0,.1);
+cursor:pointer;
+transition:.3s;
+}
+
+.category-card:hover{
+transform:translateY(-5px);
+}
+
+.category-card h2{
+margin-top:15px;
+}
+
+.icon{
+font-size:50px;
+}
+
+</style>
+
+</head>
+<body>
+
+<nav>
+
+<div class="logo">
+EasyMart
+</div>
+
+<button class="back-btn"
+onclick="window.location.href='index.html'">
+← Home
+</button>
+
+</nav>
+
+<div class="heading">
+
+<h1>Shop By Category</h1>
+
+<p>Select your category</p>
+
+</div>
+
+<div class="category-container">
+
+<div class="category-card"
+onclick="openCategory('grocery')">
+
+<div class="icon">🌾</div>
+
+<h2>Grocery</h2>
+
+</div>
+
+<div class="category-card"
+onclick="openCategory('dairy')">
+
+<div class="icon">🥛</div>
+
+<h2>Dairy</h2>
+
+</div>
+
+<div class="category-card"
+onclick="openCategory('snacks')">
+
+<div class="icon">🍟</div>
+
+<h2>Snacks</h2>
+
+</div>
+
+<div class="category-card"
+onclick="openCategory('drinks')">
+
+<div class="icon">🥤</div>
+
+<h2>Drinks</h2>
+
+</div>
+
+<div class="category-card"
+onclick="openCategory('personal-care')">
+
+<div class="icon">🧴</div>
+
+<h2>Personal Care</h2>
+
+</div>
+
+<div class="category-card"
+onclick="openCategory('household')">
+
+<div class="icon">🧹</div>
+
+<h2>Household</h2>
+
+</div>
+
+</div>
+
+<script>
+
+function openCategory(category){
+
+localStorage.setItem(
+"selectedCategory",
+category
+);
+
+window.location.href =
+"product.html";
+
+}
+
+</script>
+
+</body>
+</html>

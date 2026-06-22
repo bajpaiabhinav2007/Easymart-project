@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Contact Us</title>
+<style>
+body{
+font-family:Poppins,sans-serif;
+padding:30px;
+background:#f5f7fa;
+}
+.form{
+background:white;
+padding:20px;
+border-radius:10px;
+max-width:600px;
+margin:auto;
+}
+input,textarea{
+width:100%;
+padding:10px;
+margin:10px 0;
+}
+button{
+background:#0f9d58;
+color:white;
+border:none;
+padding:12px;
+cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<div class="form">
+
+<h1>📩 Contact Us</h1>
+
+<input type="text"
+id="name"
+placeholder="Your Name">
+
+<input type="text"
+id="mobile"
+placeholder="Mobile Number">
+
+<textarea
+id="query"
+placeholder="Your Message">
+</textarea>
+
+<button onclick="sendQuery()">
+Send Message
+</button>
+
+<a href="https://wa.me/${91 + query.mobile}">
+<button>
+💬 WhatsApp Customer
+</button>
+</a>
+
+</div>
+
+<script>
+
+function sendQuery(){
+
+let queries =
+JSON.parse(localStorage.getItem("queries"))
+|| [];
+
+queries.push({
+
+name:
+document.getElementById("name").value,
+
+mobile:
+document.getElementById("mobile").value,
+
+message:
+document.getElementById("query").value,
+
+date:
+new Date().toLocaleString()
+
+});
+
+localStorage.setItem(
+"queries",
+JSON.stringify(queries)
+);
+
+alert("✅ Message Sent");
+
+location.reload();
+
+}
+
+</script>
+
+</body>
+</html>
+

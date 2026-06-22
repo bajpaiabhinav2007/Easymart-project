@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Delivery Orders</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+background:#f5f7fa;
+}
+
+nav{
+background:#0f9d58;
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+color:white;
+}
+
+.logo{
+font-size:28px;
+font-weight:bold;
+}
+
+.back-btn{
+background:white;
+color:#0f9d58;
+border:none;
+padding:10px 20px;
+border-radius:8px;
+cursor:pointer;
+font-weight:600;
+}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:30px auto;
+}
+
+.title{
+text-align:center;
+color:#0f9d58;
+margin-bottom:30px;
+}
+
+.order-card{
+background:white;
+padding:20px;
+margin-bottom:20px;
+border-radius:15px;
+box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+
+.order-card h3{
+color:#0f9d58;
+margin-bottom:15px;
+}
+
+.order-card p{
+margin:8px 0;
+}
+
+.items{
+padding-left:20px;
+margin-top:10px;
+}
+
+.items li{
+margin-bottom:5px;
+}
+
+.btn-group{
+margin-top:20px;
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+}
+
+.call-btn{
+background:#007bff;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:8px;
+cursor:pointer;
+}
+
+.map-btn{
+background:#ff9800;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:8px;
+cursor:pointer;
+}
+
+.deliver-btn{
+background:#28a745;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:8px;
+cursor:pointer;
+}
+
+.status{
+display:inline-block;
+padding:6px 12px;
+border-radius:20px;
+margin-top:10px;
+font-weight:600;
+background:#e9ecef;
+}
+
+.empty{
+text-align:center;
+font-size:24px;
+color:gray;
+padding:100px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<nav>
+
+<div class="logo">
+🚚 My Delivery Orders
+</div>
+
+<button
+class="back-btn"
+onclick="window.location.href='deliverydashboard.html'">
+
+⬅ Dashboard
+
+</button>
+
+</nav>
+
+<div class="container">
+
+<h1 class="title">
+Assigned Orders
+</h1>
+
+<div id="ordersContainer"></div>
+
+</div>
+
+<script>
+
+let deliveryBoy =
+JSON.parse(
+localStorage.getItem(
+"loggedDeliveryBoy"
+)
+);
+
+if(!deliveryBoy){
+
+window.location.href =
+"deliverylogin.html";
+
+}
+
+// All Orders
+
+let orders =
+JSON.parse(
+localStorage.getItem("orders")
+)
+|| [];
+
+// Sirf is delivery boy ke orders
+
+let myOrders =
+orders.filter(order =>
+
+order.deliveryBoyMobile ===
+deliveryBoy.mobile
+
+);
+
+console.log("Logged Delivery Boy:", deliveryBoy);
+console.log("All Orders:", orders);
+console.log("My Orders:", myOrders);
+
+let container =
+document.getElementById(
+"ordersContainer"
+);
+
+if(myOrders.length === 0){
+
+container.innerHTML =
+
+`<div class="empty">
+
+📭 No Orders Assigned
+
+</div>`;
+
+}
+
+else{
+
+myOrders.forEach(order=>{
+
+let itemsHTML = "";
+
+if(order.items){
+
+order.items.forEach(item=>{
+
+itemsHTML +=
+
+`<li>
+
+${item.name}
+-
+${item.variant}
+
+</li>`;
+
+});
+
+}
+
+container.innerHTML += `
+
+<div class="order-card">
+
+<h3>
+📦 Order
+</h3>
+
+<p>
+👤 Customer:
+${order.customerName}
+</p>
+
+<p>
+📞 Mobile:
+${order.mobile}
+</p>
+
+<p>
+📍 Address:
+${order.address}
+</p>
+
+<p>
+💰 Amount:
+₹${order.finalTotal}
+</p>
+
+<p>
+💳 Payment:
+${order.paymentMethod}
+</p>
+
+<p>
+📅 Date:
+${order.date}
+</p>
+
+<ul class="items">
+
+${itemsHTML}
+
+</ul>
+
+<div class="status">
+
+${order.status}
+
+</div>
+
+<div class="btn-group">
+
+<a href="tel:${order.mobile}">
+<button class="call-btn">
+📞 Call Customer
+</button>
+</a>
+
+<a
+target="_blank"
+href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(order.address)}">
+
+<button class="map-btn">
+📍 Open Map
+</button>
+
+</a>
+
+<button
+class="deliver-btn"
+onclick="markDelivered('${order.mobile}','${order.date}')">
+
+✅ Mark Delivered
+
+</button>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+}
+
+function markDelivered(
+mobile,
+date
+){
+
+let orders =
+JSON.parse(
+localStorage.getItem("orders")
+)
+|| [];
+
+orders.forEach(order=>{
+
+if(
+order.mobile === mobile &&
+order.date === date
+){
+
+order.status =
+"Delivered";
+
+}
+
+});
+
+localStorage.setItem(
+"orders",
+JSON.stringify(orders)
+);
+
+alert(
+"✅ Order Delivered Successfully"
+);
+
+location.reload();
+
+}
+
+</script>
+
+
+
+</body>
+</html>
